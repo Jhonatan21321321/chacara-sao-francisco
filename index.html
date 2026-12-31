@@ -185,7 +185,7 @@
                     </div>
                 </div>
 
-                <!-- Localização & Mapa (Posicionado abaixo de Regras e Horários) -->
+                <!-- Localização & Mapa -->
                 <div id="localizacao" class="bg-white p-6 rounded-3xl border border-slate-100 shadow-xs space-y-4">
                     <h3 class="text-xl font-bold text-slate-900">Localização</h3>
                     <p class="text-slate-600 text-sm">Chácara Francisco Cruz - Cabreúva, SP</p>
@@ -194,20 +194,36 @@
                     </div>
                 </div>
 
-                <!-- Calendário de Disponibilidade -->
-                <div id="disponibilidade" class="bg-white p-6 rounded-3xl border border-slate-100 shadow-xs space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-xl font-bold text-slate-900">Disponibilidade</h3>
-                        <div class="flex items-center gap-4 text-xs font-medium">
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-200 inline-block"></span> Disponível</span>
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-primary inline-block"></span> Selecionado</span>
-                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-red-400 inline-block"></span> Ocupado</span>
+                <!-- Calendário de Disponibilidade (Estilo Inspirado) -->
+                <div id="disponibilidade" class="bg-[#16221E] text-white p-6 md:p-8 rounded-3xl shadow-xl space-y-6">
+                    <div>
+                        <p class="text-sm text-amber-200 font-medium mb-1">Primeiro, escolha: é para dormir ou só passar o dia?</p>
+                        <h3 class="text-2xl font-bold mb-4">Escolha as datas</h3>
+                        
+                        <!-- Abas Pernoite / Day use -->
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <button type="button" id="tab-pernoite" onclick="setModalidade('pernoite')" class="py-3 px-4 rounded-2xl font-semibold text-center transition border border-amber-500/50 bg-amber-500/20 text-amber-300">
+                                <div class="text-base font-bold">Pernoite</div>
+                                <div class="text-xs opacity-80 font-normal">dormir na chácara</div>
+                            </button>
+                            <button type="button" id="tab-dayuse" onclick="setModalidade('dayuse')" class="py-3 px-4 rounded-2xl font-semibold text-center transition border border-white/10 bg-white/5 text-white/70 hover:bg-white/10">
+                                <div class="text-base font-bold">Day use</div>
+                                <div class="text-xs opacity-80 font-normal">só o dia, sem dormir</div>
+                            </button>
                         </div>
+
+                        <p class="text-xs text-slate-300">Escolha a chegada e a volta. Cada diária vai das 18h de um dia às 18h do seguinte — o dia da volta não se cobra.</p>
                     </div>
 
-                    <!-- Calendário interativo -->
+                    <!-- Calendários (2 meses visíveis inicialmente, com botão Ver mais 4 meses) -->
                     <div id="calendar-container" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                         <!-- Gerado via JS -->
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <button type="button" id="btn-mais-meses" onclick="toggleMaisMeses()" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition border border-white/10">
+                            Ver mais 4 meses
+                        </button>
                     </div>
                 </div>
 
@@ -219,21 +235,16 @@
                     <div class="flex items-baseline justify-between border-b border-slate-100 pb-4">
                         <div>
                             <span class="text-2xl font-bold text-slate-900" id="display-preco">R$ 1.500</span>
-                            <span class="text-slate-500 text-sm"> / diária</span>
+                            <span class="text-slate-500 text-sm" id="display-unidade"> / diária</span>
                         </div>
-                        <span class="text-xs bg-emerald-50 text-emerald-800 font-semibold px-2 py-1 rounded-lg">Mín. Fim de Semana</span>
+                        <span class="text-xs bg-emerald-50 text-emerald-800 font-semibold px-2 py-1 rounded-lg" id="badge-tipo">Pernoite</span>
                     </div>
 
                     <form id="booking-form" class="space-y-4">
-                        <div class="grid grid-cols-2 gap-2">
-                            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                                <label class="block text-[11px] font-bold uppercase text-slate-500">Check-in</label>
-                                <input type="text" id="checkin-date" readonly placeholder="Selecione" class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
-                            </div>
-                            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
-                                <label class="block text-[11px] font-bold uppercase text-slate-500">Check-out</label>
-                                <input type="text" id="checkout-date" readonly placeholder="Selecione" class="w-full bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
-                            </div>
+                        <!-- Sem campos de check-in/check-out explícitos digitados, agora integrado direto no calendário -->
+                        <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                            <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Datas Selecionadas</label>
+                            <div id="selected-dates-text" class="text-sm font-bold text-slate-800">Nenhuma data selecionada</div>
                         </div>
 
                         <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200">
@@ -294,6 +305,34 @@
     <script>
         const datasOcupadas = ["2026-12-30", "2026-12-31", "2027-01-01", "2027-01-10", "2027-01-11"];
         let selectedDates = [];
+        let modalidadeAtual = 'pernoite'; // 'pernoite' ou 'dayuse'
+        let mesesVisiveis = 2; // Começa com 2, vai para 6 ao clicar "Ver mais 4 meses"
+
+        function setModalidade(mod) {
+            modalidadeAtual = mod;
+            selectedDates = [];
+            const btnP = document.getElementById('tab-pernoite');
+            const btnD = document.getElementById('tab-dayuse');
+            const badge = document.getElementById('badge-tipo');
+            
+            if (mod === 'pernoite') {
+                btnP.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-amber-500/50 bg-amber-500/20 text-amber-300";
+                btnD.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-white/10 bg-white/5 text-white/70 hover:bg-white/10";
+                badge.innerText = "Pernoite";
+            } else {
+                btnD.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-amber-500/50 bg-amber-500/20 text-amber-300";
+                btnP.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-white/10 bg-white/5 text-white/70 hover:bg-white/10";
+                badge.innerText = "Day use";
+            }
+            updateForm();
+            renderCalendars();
+        }
+
+        function toggleMaisMeses() {
+            mesesVisiveis = mesesVisiveis === 2 ? 6 : 2;
+            document.getElementById('btn-mais-meses').innerText = mesesVisiveis === 2 ? "Ver mais 4 meses" : "Ver menos meses";
+            renderCalendars();
+        }
 
         function renderCalendars() {
             const container = document.getElementById('calendar-container');
@@ -301,7 +340,7 @@
 
             const today = new Date(2026, 11, 31);
             
-            for (let m = 0; m < 2; m++) {
+            for (let m = 0; m < mesesVisiveis; m++) {
                 const date = new Date(today.getFullYear(), today.getMonth() + m, 1);
                 const monthName = date.toLocaleString('pt-BR', { month: 'long', year: 'numeric' });
                 
@@ -309,10 +348,10 @@
                 const totalDays = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
 
                 let calHTML = `
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
-                        <h4 class="font-bold text-slate-800 text-center capitalize mb-3">${monthName}</h4>
+                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <h4 class="font-bold text-white text-center capitalize mb-3">${monthName}</h4>
                         <div class="grid grid-cols-7 text-center text-xs font-bold text-slate-400 mb-2">
-                            <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
                         </div>
                         <div class="grid grid-cols-7 gap-1 text-center text-sm">
                 `;
@@ -326,14 +365,14 @@
                     const isOccupied = datasOcupadas.includes(dStr);
                     const isSelected = selectedDates.includes(dStr);
                     
-                    let btnClass = "w-9 h-9 rounded-xl flex items-center justify-center font-medium mx-auto transition text-slate-700 ";
+                    let btnClass = "w-9 h-9 rounded-xl flex items-center justify-center font-medium mx-auto transition ";
                     
                     if (isOccupied) {
-                        btnClass += "bg-red-100 text-red-400 cursor-not-allowed line-through";
+                        btnClass += "bg-red-500/20 text-red-300 cursor-not-allowed line-through opacity-60";
                     } else if (isSelected) {
-                        btnClass += "bg-primary text-white font-bold shadow-md";
+                        btnClass += "bg-amber-500 text-slate-900 font-bold shadow-lg scale-105";
                     } else {
-                        btnClass += "hover:bg-emerald-50 hover:text-primary cursor-pointer";
+                        btnClass += "text-white/90 hover:bg-white/10 hover:text-amber-300 cursor-pointer";
                     }
 
                     calHTML += `<button type="button" class="${btnClass}" ${isOccupied ? 'disabled' : `onclick="selectDate('${dStr}')"`}>${day}</button>`;
@@ -345,17 +384,21 @@
         }
 
         function selectDate(dStr) {
-            const tipo = document.getElementById('tipo-reserva').value;
-            if (tipo === 'evento') {
-                selectedDates = [dStr, dStr];
+            if (modalidadeAtual === 'dayuse') {
+                selectedDates = [dStr, dStr]; // Day use = mesmo dia
             } else {
-                if (selectedDates.length === 0 || selectedDates.length === 2) {
-                    selectedDates = [dStr];
+                const tipo = document.getElementById('tipo-reserva').value;
+                if (tipo === 'evento') {
+                    selectedDates = [dStr, dStr];
                 } else {
-                    if (new Date(dStr) < new Date(selectedDates[0])) {
+                    if (selectedDates.length === 0 || selectedDates.length === 2) {
                         selectedDates = [dStr];
                     } else {
-                        selectedDates.push(dStr);
+                        if (new Date(dStr) < new Date(selectedDates[0])) {
+                            selectedDates = [dStr];
+                        } else {
+                            selectedDates.push(dStr);
+                        }
                     }
                 }
             }
@@ -365,24 +408,23 @@
 
         function updateForm() {
             const tipo = document.getElementById('tipo-reserva').value;
-            document.getElementById('checkin-date').value = selectedDates[0] || '';
-            document.getElementById('checkout-date').value = selectedDates[tipo === 'evento' ? 0 : 1] || selectedDates[0] || '';
+            const txt = selectedDates.length === 0 ? 'Nenhuma data selecionada' : (selectedDates.length === 1 ? `De ${selectedDates[0]} (Check-in 18h) até ?` : `De ${selectedDates[0]} até ${selectedDates[1]}`);
+            document.getElementById('selected-dates-text').innerText = txt;
             
             let precoUnit = 1500;
-            if (tipo === 'fim_de_semana') precoUnit = 2500;
-            if (tipo === 'evento') precoUnit = 6000;
+            if (modalidadeAtual === 'dayuse') {
+                precoUnit = 1000;
+            } else {
+                if (tipo === 'fim_de_semana') precoUnit = 2500;
+                if (tipo === 'evento') precoUnit = 6000;
+            }
 
             document.getElementById('display-preco').innerText = `R$ ${precoUnit.toLocaleString('pt-BR')}`;
-            document.getElementById('calc-label').innerText = tipo === 'evento' ? 'Evento (1 dia)' : (tipo === 'fim_de_semana' ? 'Fim de Semana' : 'Diária');
+            document.getElementById('display-unidade').innerText = modalidadeAtual === 'dayuse' ? ' / day use' : ' / diária';
+            document.getElementById('calc-label').innerText = modalidadeAtual === 'dayuse' ? 'Day use (1 dia)' : (tipo === 'evento' ? 'Evento (1 dia)' : (tipo === 'fim_de_semana' ? 'Fim de Semana' : 'Diária'));
             document.getElementById('calc-subtotal').innerText = `R$ ${precoUnit.toLocaleString('pt-BR')}`;
             document.getElementById('calc-total').innerText = `R$ ${precoUnit.toLocaleString('pt-BR')}`;
         }
-
-        document.getElementById('tipo-reserval']?.addEventListener?.('change', () => {
-            selectedDates = [];
-            updateForm();
-            renderCalendars();
-        });
 
         document.getElementById('tipo-reserva').addEventListener('change', () => {
             selectedDates = [];
