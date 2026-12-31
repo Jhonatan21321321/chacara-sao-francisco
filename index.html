@@ -55,7 +55,7 @@
                 <div>
                     <div class="flex items-center gap-2 mb-1">
                         <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-0.5 rounded-full">Exclusivo para Famílias e Eventos</span>
-                        <span class="text-slate-400 text-sm"><i class="fa-solid fa-location-dot text-primary mr-1"></i> Cabreúva, SP</span>
+                        <span class="text-slate-500 text-sm"><i class="fa-solid fa-location-dot text-primary mr-1"></i> Cabreúva, SP</span>
                     </div>
                     <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Chácara São Francisco - Lazer e Conforto</h2>
                 </div>
@@ -194,25 +194,25 @@
                     </div>
                 </div>
 
-                <!-- Calendário de Disponibilidade (Estilo Inspirado) -->
-                <div id="disponibilidade" class="bg-[#16221E] text-white p-6 md:p-8 rounded-3xl shadow-xl space-y-6">
+                <!-- Calendário de Disponibilidade (Fundo Branco) -->
+                <div id="disponibilidade" class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
                     <div>
-                        <p class="text-sm text-amber-200 font-medium mb-1">Primeiro, escolha: é para dormir ou só passar o dia?</p>
-                        <h3 class="text-2xl font-bold mb-4">Escolha as datas</h3>
+                        <p class="text-sm text-primary font-medium mb-1">Primeiro, escolha: é para dormir ou só passar o dia?</p>
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Escolha as datas</h3>
                         
                         <!-- Abas Pernoite / Day use -->
                         <div class="grid grid-cols-2 gap-3 mb-4">
-                            <button type="button" id="tab-pernoite" onclick="setModalidade('pernoite')" class="py-3 px-4 rounded-2xl font-semibold text-center transition border border-amber-500/50 bg-amber-500/20 text-amber-300">
+                            <button type="button" id="tab-pernoite" onclick="setModalidade('pernoite')" class="py-3 px-4 rounded-2xl font-semibold text-center transition border border-primary bg-emerald-50 text-primary shadow-xs">
                                 <div class="text-base font-bold">Pernoite</div>
                                 <div class="text-xs opacity-80 font-normal">dormir na chácara</div>
                             </button>
-                            <button type="button" id="tab-dayuse" onclick="setModalidade('dayuse')" class="py-3 px-4 rounded-2xl font-semibold text-center transition border border-white/10 bg-white/5 text-white/70 hover:bg-white/10">
+                            <button type="button" id="tab-dayuse" onclick="setModalidade('dayuse')" class="py-3 px-4 rounded-2xl font-semibold text-center transition border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100">
                                 <div class="text-base font-bold">Day use</div>
                                 <div class="text-xs opacity-80 font-normal">só o dia, sem dormir</div>
                             </button>
                         </div>
 
-                        <p class="text-xs text-slate-300">Escolha a chegada e a volta. Cada diária vai das 18h de um dia às 18h do seguinte — o dia da volta não se cobra.</p>
+                        <p class="text-xs text-slate-500">Escolha a chegada e a volta. Cada diária vai das 18h de um dia às 18h do seguinte — o dia da volta não se cobra.</p>
                     </div>
 
                     <!-- Calendários (2 meses visíveis inicialmente, com botão Ver mais 4 meses) -->
@@ -221,7 +221,7 @@
                     </div>
 
                     <div class="text-center pt-2">
-                        <button type="button" id="btn-mais-meses" onclick="toggleMaisMeses()" class="bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition border border-white/10">
+                        <button type="button" id="btn-mais-meses" onclick="toggleMaisMeses()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 px-6 py-2.5 rounded-full text-sm font-semibold transition">
                             Ver mais 4 meses
                         </button>
                     </div>
@@ -241,7 +241,6 @@
                     </div>
 
                     <form id="booking-form" class="space-y-4">
-                        <!-- Sem campos de check-in/check-out explícitos digitados, agora integrado direto no calendário -->
                         <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
                             <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Datas Selecionadas</label>
                             <div id="selected-dates-text" class="text-sm font-bold text-slate-800">Nenhuma data selecionada</div>
@@ -316,12 +315,12 @@
             const badge = document.getElementById('badge-tipo');
             
             if (mod === 'pernoite') {
-                btnP.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-amber-500/50 bg-amber-500/20 text-amber-300";
-                btnD.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-white/10 bg-white/5 text-white/70 hover:bg-white/10";
+                btnP.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-primary bg-emerald-50 text-primary shadow-xs";
+                btnD.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100";
                 badge.innerText = "Pernoite";
             } else {
-                btnD.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-amber-500/50 bg-amber-500/20 text-amber-300";
-                btnP.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-white/10 bg-white/5 text-white/70 hover:bg-white/10";
+                btnD.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-primary bg-emerald-50 text-primary shadow-xs";
+                btnP.className = "py-3 px-4 rounded-2xl font-semibold text-center transition border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100";
                 badge.innerText = "Day use";
             }
             updateForm();
@@ -348,8 +347,8 @@
                 const totalDays = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
 
                 let calHTML = `
-                    <div class="bg-white/5 p-4 rounded-2xl border border-white/10">
-                        <h4 class="font-bold text-white text-center capitalize mb-3">${monthName}</h4>
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                        <h4 class="font-bold text-slate-800 text-center capitalize mb-3">${monthName}</h4>
                         <div class="grid grid-cols-7 text-center text-xs font-bold text-slate-400 mb-2">
                             <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
                         </div>
@@ -368,11 +367,11 @@
                     let btnClass = "w-9 h-9 rounded-xl flex items-center justify-center font-medium mx-auto transition ";
                     
                     if (isOccupied) {
-                        btnClass += "bg-red-500/20 text-red-300 cursor-not-allowed line-through opacity-60";
+                        btnClass += "bg-red-100 text-red-400 cursor-not-allowed line-through";
                     } else if (isSelected) {
-                        btnClass += "bg-amber-500 text-slate-900 font-bold shadow-lg scale-105";
+                        btnClass += "bg-primary text-white font-bold shadow-md";
                     } else {
-                        btnClass += "text-white/90 hover:bg-white/10 hover:text-amber-300 cursor-pointer";
+                        btnClass += "text-slate-700 hover:bg-emerald-50 hover:text-primary cursor-pointer";
                     }
 
                     calHTML += `<button type="button" class="${btnClass}" ${isOccupied ? 'disabled' : `onclick="selectDate('${dStr}')"`}>${day}</button>`;
