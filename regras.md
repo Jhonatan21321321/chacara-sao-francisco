@@ -10,5 +10,6 @@
 - **Regra de Evento:** Clicar duas vezes no mesmo dia para selecionar modalidade evento.
 - **Horários:** Check-in às 18:00 e Check-out às 18:00.
 - **Normas:** Proibido som alto após as 22:00 e proibido animais. Danos causados ao imóvel serão cobrados do hóspede.
-- **Confirmação de Reserva:** A data só fica bloqueada no calendário e gravada na planilha após a confirmação do pagamento via webhook da InfinitePay.
+- **Confirmação de Reserva:** A data só fica bloqueada no calendário e grava na planilha após a confirmação do pagamento via webhook da InfinitePay.
 - **Validação:** Não são permitidas reservas com datas sobrepostas.
+- **Produção = GitHub Pages**, publicado automaticamente a cada merge na main.
