@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserva Confirmada | Chácara São Francisco</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #16382C; }
+        .bg-primary { background-color: var(--primary); }
+        .text-primary { color: var(--primary); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex items-center justify-center min-h-screen px-4">
+    <div class="max-w-md w-full bg-white p-8 rounded-3xl shadow-lg border border-slate-100 text-center space-y-6">
+        <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-4xl mx-auto shadow-inner">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="space-y-2">
+            <h1 class="text-2xl font-bold text-slate-900">Reserva Confirmada!</h1>
+            <p class="text-sm text-slate-600">
+                Obrigado por reservar a <strong>Chácara São Francisco</strong>. Seu pagamento foi processado com sucesso e os detalhes foram registrados.
+            </p>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-2xl text-left text-xs space-y-2 text-slate-600 border border-slate-200">
+            <p><strong>Status:</strong> Confirmado (Webhook Apps Script & Sheets)</p>
+            <p><strong>Confirmação enviada para:</strong> Seu e-mail / WhatsApp</p>
+        </div>
+        <a href="index.html" class="w-full bg-primary hover:bg-opacity-90 text-white font-bold py-3 rounded-2xl block shadow transition">
+            Voltar ao Início
+        </a>
+    </div>
+</body>
+</html>
